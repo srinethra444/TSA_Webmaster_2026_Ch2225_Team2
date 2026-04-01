@@ -1,0 +1,487 @@
+
+/* Reset/layout fixes */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-y: scroll; }
+body { margin: 0; padding: 0; }
+
+html, body {
+  margin: 0;
+  overflow-x: clip; /* use hidden if clip isn't supported */
+  font-family: 'Google Sans';
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #eeeeef;
+  padding: 12px 20px;
+  font-family:'Google Sans';
+  position: sticky;
+  top: 0;
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.navbar a {
+  color: rgb(56, 86, 131);
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1;      
+  padding: 6px 0;
+  position: relative;            
+  display: inline-block;       
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;                
+  width: 100%;
+  height: 2px;
+  background: currentColor;   
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  will-change: transform;
+}
+
+.navbar a:hover::after,
+.navbar a:focus::after {
+  transform: scaleX(1);
+}
+
+/* show active link with underline color */
+.navbar a.active::after {
+  transform: scaleX(1);
+}
+
+.navbar a.nav-logo::after {
+  display: none;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    transition: transform 300ms ease;
+}
+
+.nav-logo img{
+    height: 80px;
+    width: auto;
+    display: block;
+}
+
+
+
+/* RIGHT SECTION IN NAV */
+.right {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* SEARCH BUTTON */
+#searchBtn {
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    transition: transform 300ms ease;
+}
+
+#searchBtn:hover {
+    transform: scale(1.2);
+    transition: transform 0.2s ease-in-out;
+}
+
+#searchBtn.active {
+    will-change: transform;
+    transform: scale(1.2);
+    transition: transform 0.2s ease-in-out;
+}
+
+/* SLIDE-OUT SEARCH INPUT */
+#searchInput {
+    position: fixed;
+    right: 0;
+
+    /* Start hidden off to the right */
+    transform: translateX(120%);
+    opacity: 0;
+
+    width: 180px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: white;
+
+    /* Slide animation */
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* When shown */
+#searchInput.active {
+    transform: translateX(-40%);
+    opacity: 1;
+}
+
+#searchForm {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    position: relative;
+}
+
+.search-message {
+  position: absolute;
+  top: 110%; /* slightly below input */
+  right: 0;
+  width: 180px;
+  background: white;
+  color: #333;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 1001;
+}
+
+.search-message.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* PAGE CONTENT */
+.content {
+    padding: 40px 20px;
+    font-family: 'Google Sans';
+}
+
+/*logo hover animation */
+.nav-logo:hover {
+  transform: scale(1.1);
+}
+
+
+
+#sidenav {
+  width: 130px;
+  position: fixed;
+  z-index: 7;
+  top:130px;
+  left: 10px;
+  background: #4a4d8b;
+  overflow-x: hidden;
+  padding: 20px 0px 20px 0px;
+  border-radius: 15px;
+
+}
+
+#sidenav a {
+  padding: 6px 8px 20px 16px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #edf3ee;
+  display: block;
+  text-align: center;
+}
+
+#sidenav a:hover {
+  color: #b787ac;
+}
+
+#sidenav.fade {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+#main {
+  margin-left: 140px; /* Same width as the sidebar + left position in px */
+  font-size: 21px; /* Increased text to enable scrolling */
+  padding: 0px 10px;
+}
+
+#statement {
+    margin-left: 140px;
+    font-size: 21px;
+    padding: 0px 10px;
+}
+
+#what {
+    margin-left: 140px;
+    font-size: 21px;
+    padding: 0px 10px;
+}
+
+#why {
+    margin-left: 140px;
+    font-size: 21px;
+    padding: 0px 10px;
+}
+
+#where {
+    margin-left: 140px;
+    font-size: 21px;
+    padding: 0px 10px;
+}
+
+#process {
+  margin-left: 140px; /* Same width as the sidebar + left position in px */
+  font-size: 21px; /* Increased text to enable scrolling */
+  padding: 0px 10px;
+}
+
+#contact {
+  margin-left: 140px; /* Same width as the sidebar + left position in px */
+  font-size: 21px; /* Increased text to enable scrolling */
+  padding: 0px 10px;
+}
+
+@media screen and (max-height: 450px) {
+  #sidenav {padding-top: 15px;}
+  #sidenav a {font-size: 18px;}
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.touch{
+    font-size: 23px;
+}
+
+
+ 
+ /* Flex container for aligning boxes left-right and centering */
+.flex-container {
+    display: flex; /* Use flexbox for layout */
+    justify-content: center; /* Center the boxes horizontally */
+    align-items: center; /* Center the boxes vertically */
+    gap: 20px; /* Add spacing between the boxes */
+    margin-top: 50px; /* Add some space from the top */
+    margin-left: 170px;
+    margin-bottom: 20px;
+
+}
+
+/* Style for individual boxes */
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    background-color: rgb(231, 241, 250);
+    width: 300px; /* Set a fixed width for the boxes */
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px; /* Optional: Add rounded corners */
+
+}
+
+.cardforAboutTeam {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    background-color: rgb(231, 241, 250);
+    padding: 20px;   
+    text-align: center;
+    border-radius: 10px; /* Optional: Add rounded corners */
+    margin-top: 40px;
+}
+  
+  .column {
+    margin-top: 100px;
+    width: 33.3%;
+    margin-bottom: 16px;
+    padding: 0 8px;
+  }
+
+
+  /* Style inputs with type="text", select elements and textareas */
+input[type=text], select, textarea {
+    width: 100%; /* Full width */
+    padding: 12px; /* Some padding */ 
+    border: 1px solid #ccc; /* Gray border */
+    border-radius: 10px; /* Rounded borders */
+    box-sizing: border-box; /* Make sure that padding and width stays in place */
+    margin-top: 6px; /* Add a top margin */
+    margin-bottom: 16px; /* Bottom margin */  
+  }  
+  /* Style the submit button with a specific background color etc */
+ input[type=submit] {
+    background-color: #5f69a9;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 100%;
+    align-items: center;
+
+  }
+  /* When moving the mouse over the submit button, add a darker green color */
+  input[type=submit]:hover {
+    background-color: #5145a0;
+  }
+  
+   .card2 {
+    box-shadow: 1px 5px 10px rgba(0, 0, 0, 0.8 );
+    background-color: rgb(231, 241, 250);
+    width: 80vw;
+    padding: 20px;
+    text-align: left;
+    border-radius: 10px; /* Optional: Add rounded corners */
+    align-self: center;
+  display: grid;
+  place-items: center;
+
+  width: 80vw;
+  height: auto;   
+
+}
+
+  .card2:hover{
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6); /* Soft shadow on hover */
+  }
+
+  
+  .info{
+    font-weight: bold;
+    color: #020503;
+    text-align: center;
+    font-size: 16px;
+    font-family: 'Google Sans';
+  }
+
+  .slide-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.slide-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+label {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5%
+
+}
+/* The dropdown container */
+.navdropdown {
+  position: relative;
+  display: inline-block;
+  border-radius: 10px;
+}
+
+
+/* Dropdown content (hidden by default) */
+.navdropdown-content {
+    display: none;
+    position: absolute;
+    left: 0; /* Aligns the dropdown content to the left of the dropdown button */
+    background-color: rgb(56, 86, 131);
+    width: max-content;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    overflow: hidden;
+    max-height: 0;
+    border-radius: 20px;
+
+    transition: max-height 0.3s ease-out;
+    animation: theDropFadeIn 0.3s ease-out forwards;
+}
+
+/* Links inside the dropdown */
+.navdropdown-content a {
+    float: none;
+    color: rgb(255, 255, 255);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    opacity: 0; /* Start invisible */
+    transform: translateY(-10px); /* Start slightly above */
+    animation: theDropFadeIn 0.3s ease-out forwards;
+    animation-delay: calc(var(--order) * 0.1s); /* Delay based on order */
+}
+
+/* Set the order of the links for animation */
+.navdropdown-content a:nth-child(1) { --order: 1; }
+.navdropdown-content a:nth-child(2) { --order: 2; }
+.navdropdown-content a:nth-child(3) { --order: 3; }
+
+
+/* Add a grey background color to dropdown links on hover */
+.navdropdown-content a:hover {
+    background-color: #252559;    
+
+}
+/* Show the dropdown menu on hover */
+.navdropdown:hover .navdropdown-content {
+    display: block;
+    max-height: 500px;
+}
+
+
+@keyframes theDropFadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(-10px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Footer */
+.footer{
+  background-color:  #070f27;
+  background-size: cover;      
+  background-position: center; 
+  background-repeat: no-repeat;
+  position: relative;
+  width: 100%;
+  max-height: 50vh;  
+  z-index: 6;
+}
+.footer-container {
+  display: flex; /* Activates flexbox layout */
+  justify-content: space-between; /* Distributes space between columns */
+  padding: 20px; /* Add some spacing around the content */
+  background-color: #eeeeef; /* Example background color */
+  color: #34355d; /* Example text color */
+  z-index: 7;
+}
+
+.footer-column {
+  flex: 1; /* Makes all columns equally sized and stretch to fill the container */
+  padding: 0 10px; /* Add internal padding to the columns */
+  box-sizing: border-box; /* Ensures padding is included in the width calculation */
+}
+
+    /* Optional: Style for links and list items within the footer */
+.footer-column ul {
+  list-style: none; /* Removes bullet points from lists */
+  padding: 0;
+}
+
+.footer-column a {
+  color: #483d72;
+  text-decoration: none; /* Removes underlines from links */
+}

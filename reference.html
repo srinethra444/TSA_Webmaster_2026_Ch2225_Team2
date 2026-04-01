@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="reference.css">
+    <script src="search.js"></script>
+    <title>Reference</title>
+    <link rel="icon" type="image/png" href="tabImage.png">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="left">
+            <a class="nav-logo" href="index.html"><img src="logo.png" alt="logo"></a>
+            <a href="index.html">Home</a>
+                <div class="navdropdown">
+                <a class="navdropbtn" > Resources <i class="fa fa-caret-down"></i></a>
+                <div class="navdropdown-content">
+                <a href="resources.html" > All Resources</a>
+                <a href="highlights.html"> Highlighted Resources</a>
+    </div>
+</div>
+            <a href="calendar.html">Calendar</a>
+            <a href="qa.html" >Q&A</a>
+            <a href="about.html">About</a>
+            <a href="reference.html" class="active">Reference</a>
+        </div>
+        
+
+        <div class="right">
+            <button id="searchBtn"><img src="searchtype2.jpeg" alt="Search Button" width="30" height="30"></button>
+            <form id="searchForm">
+            <input type="text" class="search" id="searchInput" placeholder="Search...">
+            </form>
+            <div id="searchMessage" class="search-message"></div>
+        </div>
+    </nav>
+
+    <div class="allContentslide-up">
+    <div class="cardforReference">
+    <h3 style="padding: 25px 0px 0px 0px"> Copyright Checklist </h3>
+    <p style="padding: 10px 0px 25px 0px">Our copyright checklist ensures that all content on our website is properly licensed and attributed. <a href="https://drive.google.com/file/d/1NFNr2UUQ3_iti8lRNIbV3Bs1hhRqN1EJ/view" target="_blank">Copyright Checklist</a> </p>
+    </div>
+
+    <div class="cardforReference">
+    <h3 style="padding: 25px 0px 0px 0px">Images and Videos</h3>
+    <p style="padding: 10px 0px 25px 0px"> All images and video clips used in these website are sourced from Pexels are are licensed under the Pexels License. <a target="_blank" href="https://www.pexels.com/license/">View License</a>
+    </p>
+    </div>
+
+    <div class="cardforReference">
+    <h3 style="padding: 25px 0px 0px 0px"> Work Log </h3>
+    <p style="padding: 10px 0px 25px 0px">The team has been working diligently on this website for the community. All work and progress has been documented on a work log. <a href="https://drive.google.com/file/d/1IUrFDnG0CicXxVuBgMK5tUp0ks_ffUL7/view?usp=sharing" target="_blank">Work Log</a></p>
+    </div>
+    </div>
+
+    
+    <div class="footer">    
+
+  <div class="footer-container">
+        <img src="tabImage.png"  style="width:20wh;height: 20vh; padding: 20px;">
+
+    <div>
+    </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>✉︎ Email: ourCommunity@gmail.com</p>
+            <p>☎ Phone: 123-456-7890</p>
+          <p> ⚲ Location: 123 OurCommunity Street</p>        </div>
+        <div class="footer-column">
+            <h3>Copyright</h3>
+            <ul>
+                <li>© 2026 Our Community. All rights reserved.</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+              <p><a href="calendar.html">Calendar</a></p>
+              <p><a href="resources.html">Resources</a></p>
+              <p><a href="about.html">About</a></p>
+        </div>
+    </div>
+  </div>
+
+    
+    <script>
+        const btn = document.getElementById("searchBtn");
+        const input = document.getElementById("searchInput");
+
+        // Toggle slide-out input
+        btn.addEventListener("click", () => {
+            input.classList.toggle("active");
+            btn.classList.toggle("active");
+
+            if (input.classList.contains("active")) {
+                input.focus();
+            }
+        });
+
+        
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!btn.contains(e.target) && !input.contains(e.target)) {
+                input.classList.remove("active");
+                btn.classList.remove("active");
+            }
+        });
+
+        //Sticky Navbar
+        window.onscroll = function() {scrollFunction()};
+        function scrollFunction(){
+        const offsetTop = 20;
+        if(window.scrollY > offsetTop){
+            document.querySelector(".navbar").style.padding = "0px 20px";
+        } else {
+            document.querySelector(".navbar").style.padding = "12px 20px";
+        }
+        }
+
+  window.addEventListener("load", () => {
+    document.querySelector(".allContentslide-up").classList.add("show");
+  });
+    </script>
+
+
+
+</body>
+</html>

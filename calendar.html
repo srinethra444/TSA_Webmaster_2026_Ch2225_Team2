@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="calendar.css">
+    <script src="search.js"></script>
+    <title>Calendar</title>
+    <link rel="icon" type="image/png" href="tabImage.png">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="left">
+            <a class="nav-logo" href="index.html"><img src="logo.png" alt="logo"></a>
+            <a href="index.html">Home</a>
+                <div class="navdropdown">
+                <a class="navdropbtn" > Resources </a>
+                <div class="navdropdown-content">
+                <a href="resources.html" > All Resources</a>
+                <a href="highlights.html"> Highlighted Resources</a>
+    </div>
+</div>
+            <a href="calendar.html" class="active">Calendar</a>
+            <a href="qa.html" >Q&A</a>
+            <a href="about.html">About</a>
+            <a href="reference.html" >Reference</a>
+        </div>
+
+        <div class="right">
+            <button id="searchBtn"><img src="searchtype2.jpeg" alt="Search Button" width="30" height="30"></button>
+            <form id="searchForm">
+            <input type="text" class="search" id="searchInput" placeholder="Search...">
+            </form>
+            <div id="searchMessage" class="search-message"></div>
+        </div>
+    </nav>
+    <!-- Search Button Script-->
+       <script>
+        const btn = document.getElementById("searchBtn");
+        const input = document.getElementById("searchInput");
+
+        // Toggle slide-out input
+        btn.addEventListener("click", () => {
+            input.classList.toggle("active");
+            btn.classList.toggle("active");
+
+            if (input.classList.contains("active")) {
+                input.focus();
+            }
+        });
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!btn.contains(e.target) && !input.contains(e.target)) {
+                input.classList.remove("active");
+                btn.classList.remove("active");
+            }
+        });
+    </script>
+<!-- CALENDAR CONTENT -->
+    <div class="page-calendar">
+        <div class="app">
+            <div class="sidebar">
+                <div id="dayDetailView" class="day-detail-container">
+                    <h2 id="detailDate"></h2>
+                    <div id="detailEventsList">
+                        <p class="empty-msg"></p>
+                    </div>
+                </div>
+            </div>
+            <main class="main">
+                <div class="calnav">
+                    <div class="nav__data-info">
+                        <div class="nav__controls">
+                            <button class="button button--secondary" style="border-radius: 5px;">Today</button>
+                            <div class="mini-cal-wrapper">
+                            <button id="miniCalToggle" class="button button--icon button--secondary" style="border-radius: 5px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button__icon"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                            </button>
+                            <div id="miniCalDropdown" class="mini-cal-dropdown">
+                                <div class="mini-cal-header">
+                                    <button id="prevMini" style="background:none; border:none; cursor:pointer;">&lt;</button>
+        
+                                     <span id="miniMonthLabel"></span>
+        
+                                    <button id="nextMini" style="background:none; border:none; cursor:pointer;">&gt;</button>
+                                </div>
+                                <ul class="mini-cal-days-header">
+                                    <li>S</li>
+                                    <li>M</li>
+                                    <li>T</li>
+                                    <li>W</li>
+                                    <li>T</li>
+                                    <li>F</li> 
+                                    <li>S</li>
+                                </ul>
+                                <ul id="miniCalendarDays" class="mini-cal-day-list"></ul>
+                            </div>
+                            </div>
+
+                            <div class="nav__arrows"> 
+                                <button class="button button--icon button--secondary" style="border-radius: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button__icon"><path d="m15 18-6-6 6-6"/></svg></button>
+                                <button class="button button--icon button--secondary" style="border-radius: 5px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="button__icon"><path d="m9 18 6-6-6-6"/></svg></button>
+                            </div>
+                        </div>
+                        <time class="nav__date">December 2025</time> </time>
+                    </div>
+
+                    <div class="select desktop-only">
+                        <select class="select__select">
+                            <option value="week">Week</option>
+                            <option value="month" selected>Month</option>
+                        </select>
+
+                        <svg class="select__icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                </div>
+                <div class="calendar">
+                    <div class="month-calendar month-calendar--five-week">
+                        <ul class="month-calendar__day-of-week-list">
+                            <li class="month-calendar__day-of-week">Sun</li>
+                            <li class="month-calendar__day-of-week">Mon</li>
+                            <li class="month-calendar__day-of-week">Tue</li>
+                            <li class="month-calendar__day-of-week">Wed</li>
+                            <li class="month-calendar__day-of-week">Thu</li>
+                            <li class="month-calendar__day-of-week">Fri</li>
+                            <li class="month-calendar__day-of-week">Sat</li>
+                        </ul>
+
+                        <div class="month-calendar__day-list-wrapper">
+                            <ul class="month-calendar__day-list" id="calendarDays"></ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<!-- End of Calendar -->
+<div class="key">
+<img src="psquare.png" alt="Pink square" class="keycolor">
+<h4 id="evelab">Events</h4> 
+<div class="holidaykey">
+<img src="bsquare.png" alt="Blue square" class="keycolor">
+<h4>Holidays</h4>
+</div>
+</div>
+    <h2 style="text-align: center;">Calendar events are updated yearly.</h2>
+
+    <div class="footer">    
+
+  <div class="footer-container">
+        <img src="tabImage.png"  style="width:20wh;height: 20vh; padding: 20px;">
+
+    <div>
+    </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>✉︎ Email: ourCommunity@gmail.com</p>
+            <p>☎ Phone: 123-456-7890</p>
+          <p> ⚲ Location: 123 OurCommunity Street</p>        </div>
+        <div class="footer-column">
+            <h3>Copyright</h3>
+            <ul>
+                <li>© 2026 Our Community. All rights reserved.</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+              <p><a href="calendar.html">Calendar</a></p>
+              <p><a href="resources.html">Resources</a></p>
+              <p><a href="about.html">About</a></p>
+        </div>
+    </div>
+  </div>
+
+    <script> 
+  let currentDate = new Date();
+  let currentMonth = currentDate.getMonth(); // 0–11
+  let currentYear = currentDate.getFullYear();
+  let currentView = "month"; // default view
+
+  let miniViewMonth = currentMonth;
+  let miniViewYear = currentYear;
+    // Reference date used for week navigation (persists across renders)
+    let currentRefDate = new Date(currentYear, currentMonth, currentDate.getDate());
+
+  function getMonthData(year, month) {
+  const firstDay = new Date(year, month, 1).getDay(); // 0 = Sun
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+  return { firstDay, daysInMonth, daysInPrevMonth };
+}
+
+const myEvents = [ 
+    { date: "2026-03-09", time:"", title: "Recreation Advisory Board Meeting", color: "event-pink", description: "Meeting to discuss upcoming recreation events and programs." },
+    { date: "2026-06-08", time:"", title: "Recreation Advisory Board Meeting", color: "event-pink", description: "Meeting to discuss summer recreation activities." },
+    { date: "2026-09-14", time:"", title: "Recreation Advisory Board Meeting", color: "event-pink", description: "Meeting to plan fall events." },
+    { date: "2026-12-14", time:"", title: "Recreation Advisory Board Meeting", color: "event-pink", description: "End-of-year review and planning for next year." },
+    { date: "2026-04-15", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-05-20", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-06-17", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-07-15", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-08-19", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-09-16", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2026-10-21", time:"7:00 PM", title: "GTAC Meeting", color:"event-pink", description: "Green Team Advisory Committee meeting to discuss environmental initiatives." },
+    { date: "2025-12-09", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-01-13", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-02-10", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-03-10", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-04-14", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-05-12", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-06-09", time:"3:30 PM", title: "Photography Club", color:"event-pink", description: "Monthly meeting for the Photography club at the Monroe Township Library. All people over the age of 12 can attend. Bring a camera or smart phone bond over photography."},
+    { date: "2026-04-04", time:"11:00 AM", title: "Drop in Play", color: "event-pink", description: "Children of ages 3-5 can come into the Monroe Township Library to play in the sunshhine room. Adult supervision is required!"},
+    { date: "2026-04-18", time:"11:00 AM", title: "Drop in Play", color: "event-pink", description: "Children of ages 3-5 can come into the Monroe Township Library to play in the sunshhine room. Adult supervision is required!"},
+    { date: "2026-03-21", time:"11:00 AM", title: "Makerfest", color: "event-pink", description: "An event for all people, no registration required. A day filled with crafting, creativity, STEM, and more! Enjoy this event at the Monroe library!"},
+    { date: "2026-04-22", time: "5:30 PM", title: "Veteran Movie Night", color: "event-pink", description: "A movie night for veterans. Enjoy the eventing with a free and fun movie with snacks!"},
+    { date: "2026-08-17", time: "3:00 PM", title: "Meet the Wolfdogs", color: "event-pink", description: "Learn about and see real wolfdogs at the Monroe Township Library! This exciting opportunity is available for people of all ages."},
+    { date: "2026-05-14", time: "10:30 AM", title: "Stay & Play", color: "event-pink", description: "A playtime for children ages 3-5 and their caregivers. Tickets are available half an hour before the starting time."},
+    { date: "2026-05-28", time: "10:30 AM", title: "Stay & Play", color: "event-pink", description: "A playtime for children ages 3-5 and their caregivers. Tickets are available half an hour before the starting time."},
+    { date: "2026-07-24", time: "2:30 PM", title: "Friday Afternoon Movie", color: "event-pink", description: "Enjoy a free movie for all ages! The movie being played is Eddie the Eagle No registration required, just come and have fun!"},
+    { date: "2026-08-21", time: "10:30 AM", title: "Sit-n-Stitch", color: "event-pink", description: "A crafting event for people of all ages! Bring your own project or start a new one! Enjoy crafting and socializing at this fun event!"},
+    { date: "2026-04-01", time: "2:30 AM", title: "World Cinema Wednesday", color: "event-pink", description: "Enjoy a free movie! No registration required, just come and have fun!"},
+    { date: "2026-10-02", time: "10:30 AM", title: "Sit-n-Stitch", color: "event-pink", description: "A crafting event for people of all ages! Bring your own project or start a new one! Enjoy crafting and socializing at this fun event!"},
+    { date: "2026-10-08", time: "3:00 PM", title: "Carole King", color: "event-pink", description: "A peaceful discussion about music. Analyzing lyrics and different musical styles"},
+    { date: "2026-11-19", time: "3:00 PM", title: "Fall Basket", color: "event-pink", description: "A crafting event for people of all ages! Come and make fun fall crafts!"},
+    { date: "2026-11-20", time: "6:30 PM", title: "Friday Afternoon Movie", color: "event-pink", description: "Enjoy a free movie for all ages! The movie being played is October Sky."},
+    { date: "2026-12-23", time: "6:30 PM", title: "Family Cookies & Cocoa", color: "event-pink", description: "For children in grades 3-5 accompanied by an adult. Have fun while making cookies and cocoa in the kitchen."},  
+
+    //Recurring Dates
+    { date: "XXXX-01-01", time:"All Day", title: "New Year's Day", color: "event-blue", description: "Offices will be closed" },
+    { date: "XXXX-12-25", time:"All Day", title: "Christmas", color: "event-blue", description: "Offices will be closed" },
+    { date: "XXXX-11-21", time:"All Day", title: "Thanksgiving", color: "event-blue", description: "Offices will be closed" },
+    { date: "2026-01-19", time: "All Day", title: "Martin Luther King Day", color: "event-blue", description: "Offices will be closed" },
+    { date: "2026-05-26", time:"All Day", title: "Memorial Day", color: "event-blue", description: "Offices will be closed" },
+    { date: "2026-07-04", time:"All Day", title: "Independence Day", color: "event-blue", description: "Offices will be closed" },
+    { date: "2026-09-14", time:"All Day", title: "Labor Day", color: "event-blue", description: "Offices will be closed" },
+];
+
+function renderCalendar(year, month) {
+    const calendar = document.getElementById("calendarDays");
+    calendar.innerHTML = "";
+
+    const { firstDay, daysInMonth, daysInPrevMonth } = getMonthData(year, month);
+
+    const totalUsedCells = firstDay + daysInMonth;
+    const weeksNeeded = Math.ceil(totalUsedCells / 7);
+    const totalCells = weeksNeeded * 7;
+
+    const monthCalendar = document.querySelector(".month-calendar");
+    monthCalendar.classList.remove(
+        "month-calendar--four-week",
+        "month-calendar--five-week",
+        "month-calendar--six-week"
+    );
+    monthCalendar.classList.add(`month-calendar--${weeksNeeded}-week`);
+
+    // 1. Previous month spillover
+    for (let i = firstDay; i > 0; i--) {
+        calendar.innerHTML += `
+            <li class="month-calendar__day muted">
+                <button class="month-calendar__day-label">
+                    ${daysInPrevMonth - i + 1}
+                </button>
+            </li>
+        `;
+    }
+
+    // 2. Current month days
+for (let day = 1; day <= daysInMonth; day++) {
+    const today = new Date();
+    const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+    const todayClass = isToday ? "is-today" : "";
+
+    
+    
+    // Create the standard date string 
+    const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    
+    // Create the recurring date string 
+    const recurringString = `XXXX-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+    //  Filter events if they match EITHER the specific year OR the word "YEAR"
+    const dayEvents = myEvents.filter(event => 
+        event.date === dateString || event.date === recurringString
+    );
+    
+   
+
+    let eventsHtml = dayEvents.map(event => `
+        <div class="event-pill ${event.color}">
+            ${event.time ? `<span>${event.time}</span> ` : ''}${event.title}
+        </div>
+    `).join('');
+calendar.innerHTML += `
+    <li class="month-calendar__day ${todayClass}" onclick="showDayDetails(${year}, ${month}, ${day})">
+        <button class="month-calendar__day-label">
+            ${day}
+        </button>
+        <div class="month-calendar__event-list">
+            ${eventsHtml}
+        </div>
+    </li>
+`;
+}
+
+    //  Next month spillover
+    const remaining = totalCells - (firstDay + daysInMonth);
+    for (let i = 1; i <= remaining; i++) {
+        calendar.innerHTML += `
+            <li class="month-calendar__day muted">
+                <button class="month-calendar__day-label">${i}</button>
+            </li>
+        `;
+    }
+
+    updateMonthLabel(year, month);
+}
+
+//week view
+function renderWeekCalendar(referenceDate) {
+    const calendar = document.getElementById("calendarDays");
+    calendar.innerHTML = "";
+    currentRefDate = new Date(referenceDate);
+    const dayOfWeek = referenceDate.getDay();
+    const sunday = new Date(referenceDate);
+    sunday.setDate(referenceDate.getDate() - dayOfWeek);
+
+    // Time grid settings
+    const startHour = 7;
+    const endHour = 21;
+    const hours = [];
+    for (let h = startHour; h <= endHour; h++) {
+        const ampm = h < 12 ? "AM" : "PM";
+        const hour12 = h % 12 === 0 ? 12 : h % 12;
+        hours.push(`${hour12}:00 ${ampm}`);
+    }
+
+    // Build week days array
+    const weekDays = [];
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(sunday);
+        d.setDate(sunday.getDate() + i);
+        weekDays.push({
+            year: d.getFullYear(),
+            month: d.getMonth(),
+            day: d.getDate(),
+            label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+        });
+    }
+
+    // Build table
+    let tableHtml = '<table class="week-time-grid"><thead><tr><th></th>';
+  weekDays.forEach((day, index) => {
+    tableHtml += `<th data-col="${index}">${day.label}</th>`;
+});
+    tableHtml += '</tr></thead><tbody>';
+
+    for (let h = 0; h < hours.length; h++) {
+        tableHtml += `<tr><td class="time-label">${hours[h]}</td>`;
+        for (let d = 0; d < 7; d++) {
+            const { year, month, day } = weekDays[d];
+            const today = new Date();
+            const isToday =
+            day === today.getDate() &&
+            month === today.getMonth() &&
+            year === today.getFullYear();
+
+const todayClass = isToday ? "is-today" : "";
+            const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const recurringString = `XXXX-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            // Find event for this slot
+            const slotEvents = myEvents.filter(event => {
+                if (!event.time) return false;
+                // Parse all hte event hour
+                let eventHour = parseInt(event.time);
+                if (event.time.toLowerCase().includes('pm') && eventHour !== 12) eventHour += 12;
+                if (event.time.toLowerCase().includes('am') && eventHour === 12) eventHour = 0;
+                return (
+                    (event.date === dateString || event.date === recurringString) &&
+                    eventHour === (startHour + h)
+                );
+            });
+            if (slotEvents.length > 0) {
+                tableHtml += `<td class="week-event-cell ${todayClass}" data-col="${d}" onclick="showDayDetails(${year}, ${month}, ${day})">` + slotEvents.map(event => `
+                    <div class="event-pill ${event.color}">
+                        <span>${event.time}</span> ${event.title}
+                    </div>
+                `).join('') + `</td>`;
+            } else {
+                tableHtml += `<td class="${todayClass}" data-col="${d}" onclick="showDayDetails(${year}, ${month}, ${day})"></td>`;
+            }
+
+            
+
+        }
+        tableHtml += '</tr>';
+    }
+    tableHtml += '</tbody></table>';
+    calendar.innerHTML = tableHtml;
+    // Show only the date range 
+    const endOfWeek = new Date(sunday);
+    endOfWeek.setDate(sunday.getDate() + 6);
+    const options = { month: 'short', day: 'numeric', year: 'numeric' };
+    document.querySelector(".nav__date").textContent =
+        `${sunday.toLocaleDateString('en-US', options)} – ${endOfWeek.toLocaleDateString('en-US', options)}`;
+}
+
+
+
+function updateMonthLabel(year, month) {
+  const monthNames = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  document.querySelector(".nav__date").textContent =
+    `${monthNames[month]} ${year}`;
+}
+
+document.querySelector(".nav__arrows button:first-child")
+  .addEventListener("click", () => {
+
+    if (currentView === "month") {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar(currentYear, currentMonth);
+    } 
+    else if (currentView === "week") {
+            // Move the  reference date back by 7 days
+            currentRefDate.setDate(currentRefDate.getDate() - 7);
+            renderWeekCalendar(new Date(currentRefDate));
+            currentYear = currentRefDate.getFullYear();
+            currentMonth = currentRefDate.getMonth();
+    }
+  });
+
+document.querySelector(".nav__arrows button:last-child")
+  .addEventListener("click", () => {
+
+    if (currentView === "month") {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar(currentYear, currentMonth);
+    } 
+    else if (currentView === "week") {
+            // Move the persistent reference date forward by 7 days
+            currentRefDate.setDate(currentRefDate.getDate() + 7);
+            renderWeekCalendar(new Date(currentRefDate));
+            currentYear = currentRefDate.getFullYear();
+            currentMonth = currentRefDate.getMonth();
+    }
+  });
+
+  renderCalendar(currentYear, currentMonth);
+
+  //for week view
+  const viewSelect = document.querySelector(".select__select");
+
+viewSelect.addEventListener("change", (e) => {
+  currentView = e.target.value;
+
+  const calendarContainer = document.querySelector(".calendar");
+
+  if (currentView === "month") {
+    calendarContainer.classList.remove("week-active");
+    renderCalendar(currentYear, currentMonth);
+
+    showDayDetails(
+      currentRefDate.getFullYear(),
+      currentRefDate.getMonth(),
+      currentRefDate.getDate()
+    );
+  } 
+  else if (currentView === "week") {
+    calendarContainer.classList.add("week-active");
+    renderWeekCalendar(currentRefDate);
+
+    showDayDetails(
+      currentRefDate.getFullYear(),
+      currentRefDate.getMonth(),
+      currentRefDate.getDate()
+    );
+  }
+});
+
+
+// Target the "Today" button (the one visible on desktop)
+const todayBtn = document.querySelector(".nav__controls .button.button--secondary");
+if(todayBtn) {
+todayBtn.addEventListener("click", () => {
+  const realToday = new Date();
+
+  currentRefDate = new Date(realToday);
+  currentMonth = realToday.getMonth();
+  currentYear = realToday.getFullYear();
+
+  if (currentView === "month") {
+    renderCalendar(currentYear, currentMonth);
+  } else {
+    renderWeekCalendar(currentRefDate);
+  }
+
+  showDayDetails(currentYear, currentMonth, realToday.getDate());
+});
+}
+
+
+// When scrolls down, resize the navbar's padding and the logo's font size
+window.addEventListener("scroll", scrollFunction);
+const calendarDayList = document.querySelector(".month-calendar__day-list");
+if(calendarDayList) {
+  calendarDayList.addEventListener("scroll", scrollFunction);
+}
+
+function scrollFunction(){
+  const offsetTop = 20;
+  let scrollPosition = window.scrollY;
+  const calendarList = document.querySelector(".month-calendar__day-list");
+  if(calendarList) {
+    scrollPosition = Math.max(scrollPosition, calendarList.scrollTop);
+  }
+  if(scrollPosition > offsetTop){
+    document.querySelector(".navbar").style.padding = "0px 20px";
+  } else {
+    document.querySelector(".navbar").style.padding = "12px 20px";
+  }
+}
+
+//Mini calendar script
+// Mini Calendar Dropdown Logic
+const miniCalBtn = document.getElementById("miniCalToggle");
+const miniDropdown = document.getElementById("miniCalDropdown");
+
+miniCalBtn.addEventListener("click", (e) => {
+    e.stopPropagation(); // Stop click from bubbling to document
+    if (miniDropdown.classList.contains("active")) {
+        miniDropdown.classList.remove("active");
+        miniDropdown.classList.add("hide");
+        setTimeout(() => {
+            miniDropdown.classList.remove("hide");
+        }, 200);
+    } else {
+        miniDropdown.classList.add("active");
+        renderMiniCalendar(miniViewYear, miniViewMonth);
+    }
+});
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+    // Don't close if clicking inside nav__controls (where other buttons are)
+    const navControls = document.querySelector(".nav__controls");
+    if (navControls && navControls.contains(e.target)) {
+        return;
+    }
+    
+    // Only close with animation if it's currently active
+    if (miniDropdown.classList.contains("active") && !miniDropdown.contains(e.target) && e.target !== miniCalBtn) {
+        miniDropdown.classList.remove("active");
+        miniDropdown.classList.add("hide");
+        setTimeout(() => {
+            miniDropdown.classList.remove("hide");
+        }, 200);
+    }
+});
+
+function renderMiniCalendar(year, month) {
+    const miniDaysList = document.getElementById("miniCalendarDays");
+    const miniMonthLabel = document.getElementById("miniMonthLabel");
+    miniDaysList.innerHTML = "";
+
+    const { firstDay, daysInMonth } = getMonthData(year, month);
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    miniMonthLabel.textContent = `${monthNames[month]} ${year}`;
+
+    // Fill blanks for previous month
+    for (let i = 0; i < firstDay; i++) {
+        miniDaysList.innerHTML += `<li class="mini-cal-day"></li>`;
+    }
+
+    // Fill days
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const recurringString = `XXXX-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+        // Check if day has events to show a dot
+        const hasEvent = myEvents.some(e => e.date === dateString || e.date === recurringString);
+        const dotHtml = hasEvent ? `<div class="mini-event-dot"></div>` : "";
+//onclick attribute to update the main calendar
+        miniDaysList.innerHTML += `
+    <li class="mini-cal-day" 
+        style="cursor: pointer;" 
+        onclick="selectDateFromMini(${year}, ${month}, ${day}); showDayDetails(${year}, ${month}, ${day})"
+        <span>${day}</span>
+        ${dotHtml}
+    </li>
+`;
+    }
+}
+
+// Mini Calendar Prev Arrow
+document.getElementById("prevMini").addEventListener("click", (e) => {
+    e.stopPropagation(); // stops the dropdown from closing
+    miniViewMonth--;
+    if (miniViewMonth < 0) {
+        miniViewMonth = 11;
+        miniViewYear--;
+    }
+    renderMiniCalendar(miniViewYear, miniViewMonth);
+});
+
+// Mini Calendar Next Arrow
+document.getElementById("nextMini").addEventListener("click", (e) => {
+    e.stopPropagation(); // stops the dropdown from closing
+    miniViewMonth++;
+    if (miniViewMonth > 11) {
+        miniViewMonth = 0;
+        miniViewYear++;
+    }
+    renderMiniCalendar(miniViewYear, miniViewMonth);
+});
+
+function selectDateFromMini(year, month, day) {
+    currentYear = year;
+    currentMonth = month;
+
+    const selectedDate = new Date(year, month, day);
+    currentRefDate = selectedDate;
+
+    if (currentView === "month") {
+        renderCalendar(currentYear, currentMonth);
+    } else if (currentView === "week") {
+        renderWeekCalendar(selectedDate);
+    }
+
+    document.getElementById("miniCalDropdown").classList.remove("active");
+}
+
+function showDayDetails(year, month, day) {
+    // Keep the week reference synced when a specific day is shown/clicked
+    currentRefDate = new Date(year, month, day);
+    const detailDateHeader = document.getElementById("detailDate");
+    const detailEventsList = document.getElementById("detailEventsList");
+// --- Handle Visual Selection ---
+
+// Remove ALL previous selections
+document.querySelectorAll('.is-selected').forEach(el => {
+    el.classList.remove('is-selected');
+});
+
+// -------- MONTH VIEW --------
+const days = document.querySelectorAll('.month-calendar__day');
+
+days.forEach(el => {
+    const label = el.querySelector('.month-calendar__day-label');
+    if (label && label.textContent.trim() == day && !el.classList.contains('muted')) {
+        el.classList.add('is-selected');
+    }
+});
+
+// -------- WEEK VIEW (COLUMN HIGHLIGHT) --------
+const weekCells = document.querySelectorAll('.week-time-grid td');
+
+let selectedCol = null;
+
+// Find which column was clicked
+weekCells.forEach(cell => {
+    const onclickAttr = cell.getAttribute("onclick");
+
+    if (onclickAttr && onclickAttr.includes(`${year}, ${month}, ${day}`)) {
+        selectedCol = cell.getAttribute("data-col");
+    }
+});
+
+// Highlight entire column
+if (selectedCol !== null) {
+    weekCells.forEach(cell => {
+        if (cell.getAttribute("data-col") === selectedCol) {
+            cell.classList.add("is-selected");
+        }
+    });
+}
+
+    // Format the full date string for the header
+    const dateObj = new Date(year, month, day);
+    const fullDateString = dateObj.toLocaleDateString('en-US', { 
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+    });
+    detailDateHeader.textContent = fullDateString;
+
+    //Find events for this day
+    const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const recurringString = `XXXX-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    
+    const dayEvents = myEvents.filter(event => 
+        event.date === dateString || event.date === recurringString
+    );
+
+    //Render the boxes
+    if (dayEvents.length === 0) {
+        detailEventsList.innerHTML = `<p class="empty-msg">No events or holidays on this day.</p>`;
+    } else {
+        detailEventsList.innerHTML = dayEvents.map(event => `
+            <div class="detail-event-box ${event.color}">
+                <div><strong>Title:</strong> <span class="detail-event-title">${event.title}</span></div>
+                ${event.time ? `<div><strong>Time:</strong> <span class="detail-event-time">${event.time}</span></div>` : ''}
+                ${event.description ? `<div><strong>Description:</strong> <span class='detail-event-description'>${event.description}</span></div>` : ''}
+            </div>
+        `).join('');
+    }
+}
+
+// Automatically show today's details when the page first loads
+showDayDetails(currentYear, currentMonth, currentDate.getDate());
+
+
+ </script>
+
+</body>
+</html>

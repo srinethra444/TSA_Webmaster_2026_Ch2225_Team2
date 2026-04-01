@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="highlights.css">
+    <script src="search.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <title>Highlights</title>
+    <link rel="icon" type="image/png" href="tabImage.png">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="left">
+            <a class="nav-logo" href="index.html"><img src="logo.png" alt="logo"></a>
+            <a href="index.html">Home</a>
+                <div class="navdropdown">
+                <a class="navdropbtn active" > Resources  <i class="fa fa-caret-down"></i></a>
+                <div class="navdropdown-content">
+                <a href="resources.html" > All Resources</a>
+                <a href="highlights.html"> Highlighted Resources</a>
+    </div>
+</div>
+            <a href="calendar.html">Calendar</a>
+            <a href="qa.html" >Q&A</a>
+            <a href="about.html">About</a>
+            <a href="reference.html" >Reference</a>
+        </div>
+
+        <div class="right">
+            <button id="searchBtn"><img src="searchtype2.jpeg" alt="Search Button" width="30" height="30"></button>
+            <form id="searchForm">
+            <input type="text" class="search" id="searchInput" placeholder="Search...">
+            </form>
+            <div id="searchMessage" class="search-message"></div>
+        </div>
+    </nav>
+
+
+
+    <section id="deck-container">
+        <div class="deck">
+            <div class="card">
+                <header class="card-header">
+                    <h3>Recreation Center</h3>
+                </header>
+                <div class="card-body">
+                    The recreation center is a great place to participate in recreational activities. Many fun events and activites are hosted here. It has many programs for people of all ages. Visit the recreation center to get active and have fun! Learn more at <a href="https://www.monroerec.com/" target="_blank">Monroe Township Recreation Center</a>.
+                </div>
+                <img class="card-image" src="fun2.jpg" alt="Sustainability">
+            </div>
+    
+            <div class="card">
+                <header class="card-header">
+                    <h3>Community Garden</h3>
+                </header>
+                <div class="card-body">
+                    The community garden is a beautiful area for all people to grow and garden. This is a great place to carry out old traditions of growing vegetables by yourself and for yourself. It is also a great place to meet other people in the community and bond over gardening. Visit the community garden to grow something beautiful and have fun! Learn more at <a href="https://monroetwp.com/index.php/services/community-garden" target="_blank">Monroe Township Community Garden</a>.
+                </div>
+                <img class="card-image" src="longgarden.jpg" alt="Cooks">
+            </div>
+    
+            <div class="card">
+                <div class="card-header">
+                    <h2> Food Pantry </h2>
+                </div>
+                <div class="card-body">
+                    This food pantry is a crucial resource to all residents in Monroe Township. Since it provides food for those in need, it is important that everyone is aware of it and has access to it. Donations are highly appreciated and encouraged since the food is sourced from them. Donate when you can and visit the food pantry when you need it! Learn more at <a href="https://www.mtseniorcenter.com/index.php/social-services/food-pantry" target="_blank">Monroe Township Food Pantry</a>.
+                </div>
+                <img class="card-image" src="foodPantryLong.jpg" alt="Food Pantry">
+            </div>
+
+            <div class="card">
+                <header class="card-header">
+                    <h2 style="align-self: center;">Monroe Township Library</h2>
+                </header>
+                <div class="card-body">
+                    The Monroe Township Library is a highly valuable resource for our community. It offers a wide range of books, digital and physical resources, and holds many community programs. It even has a bookmobile which provides an even easier access to books. Visit the Monroe Township Library to explore, discover and get involved! Learn more at <a href="https://www.monroetwplibrary.org/" target="_blank">Monroe Township Library</a>.
+                </div>
+                <br>
+                <img class="card-image" src="longlibrary.jpg" alt="Library">
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2> Resource Highlights </h2>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 20px;">This deck features some of the key resources available to our community members. Within the abundance of resources we have available, these ones are highlighted help you start your journey of exploration. Start with these highlights to get involved in our community!</p>
+                </div>
+            </div>
+
+
+
+        </div>
+        </section>
+                
+        <p style="text-align: center;"> Click on the cards or the Left Arrow to click through them!
+Click the Right Arrow or Space to add cards back.
+
+</p> 
+
+        
+
+    <script>
+// When the user scrolls down navbar shrinks
+window.onscroll = function() {scrollFunction()};
+function scrollFunction(){
+  const offsetTop = 20;
+  if(window.scrollY > offsetTop){
+    document.querySelector(".navbar").style.padding = "0px 20px";
+  } else {
+    document.querySelector(".navbar").style.padding = "12px 20px";
+  }
+}
+        const deck = document.querySelector(".deck");
+        const removedCards = [];
+        
+        const btn = document.getElementById("searchBtn");
+        const input = document.getElementById("searchInput");
+
+        // Toggle slide-out input
+        btn.addEventListener("click", () => {
+            input.classList.toggle("active");
+            btn.classList.toggle("active");
+
+            if (input.classList.contains("active")) {
+                input.focus();
+            }
+        });
+
+        
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!btn.contains(e.target) && !input.contains(e.target)) {
+                input.classList.remove("active");
+                btn.classList.remove("active");
+            }
+        });
+
+        /*
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "flex";
+            modal.style.animation = "slideDown 0.5s ease-out"; // Trigger the animation
+        }
+    
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            modal.style.animation = "slideUp 0.5s ease-out"; // Trigger the animation
+        }
+            */
+    
+
+        // Modal functions
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = "flex";
+            modal.classList.add("open");
+        }
+    
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add("close-anim");
+            setTimeout(() => {
+                modal.style.display = "none";
+                modal.classList.remove("open");
+                modal.classList.remove("close-anim");
+            }, 500);
+        }
+
+        
+        // Remove top card
+    function removeTopCard() {
+        const topCard = deck.lastElementChild;
+        if (!topCard) return;
+
+        topCard.classList.add("is-offscreen--l");
+
+        setTimeout(() => {
+            removedCards.unshift(topCard); 
+            topCard.remove();
+        }, 500);
+    }
+
+    // Add back removed cards (in original order)
+    function addBackCard() {
+        if (removedCards.length === 0) return; // Stop if no cards to add back
+
+        const restoredCard = removedCards.shift(); // Get the first removed card
+        restoredCard.classList.add("is-offscreen--l");
+        deck.appendChild(restoredCard);
+
+        // Force reflow to ensure the class is applied before removing it
+        void restoredCard.offsetWidth;
+
+        // Remove the class to trigger the slide-in animation
+        setTimeout(() => {
+            restoredCard.classList.remove("is-offscreen--l", "is-offscreen--r");
+        }, 20);
+    }
+
+    // Remove top card when clicking the deck
+    deck.addEventListener("click", (event) => {
+        event.stopPropagation();
+        removeTopCard();
+    });
+
+    // Remove top card when pressing LEFT arrow key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+        removeTopCard();
+    }
+});
+    // Add back a card when pressing the spacebar
+    document.addEventListener("keydown", (event) => {
+        if (event.code === "ArrowRight" || event.code === "Space") {
+            event.preventDefault();
+            addBackCard();
+        }
+    });
+
+    // Slide in all cards from the left on page load
+    window.addEventListener("DOMContentLoaded", () => {
+        const cards = Array.from(document.querySelectorAll('.deck .card'));
+        // Move all cards offscreen left
+        cards.forEach(card => card.classList.add('is-offscreen--l'));
+        // Slide them in one by one
+        cards.forEach((card, i) => {
+            setTimeout(() => {
+                card.classList.remove('is-offscreen--l');
+            }, 60 * i);
+        });
+    });
+
+    </script>
+
+
+
+<div class="footer">    
+
+  <div class="footer-container">
+        <img src="tabImage.png"  style="width:20wh;height: 20vh; padding: 20px;">
+
+    <div>
+    </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>✉︎ Email: ourCommunity@gmail.com</p>
+            <p>☎ Phone: 123-456-7890</p>
+          <p> ⚲ Location: 123 OurCommunity Street</p>        </div>
+        <div class="footer-column">
+            <h3>Copyright</h3>
+            <ul>
+                <li>© 2026 Our Community. All rights reserved.</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+              <p><a href="calendar.html">Calendar</a></p>
+              <p><a href="resources.html">Resources</a></p>
+              <p><a href="about.html">About</a></p>
+        </div>
+    </div>
+  </div>
+
+  
+</body>
+</html>

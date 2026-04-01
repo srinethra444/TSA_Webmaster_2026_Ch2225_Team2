@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <title> Our Community</title>
+        <link rel="icon" type="image/png" href="tabImage.png">
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+        <script src="search.js"></script>
+</head>
+
+    <body style="background-color: black;">
+
+    <!-- NAVBAR -->
+<nav class="navbar">
+  <div class="left">
+    <a class="nav-logo" href="index.html">
+      <img src="logo.png" alt="logo">
+    </a>
+
+    <a href="index.html" class="active">Home</a>
+
+    <div class="navdropdown">
+      <a class="navdropbtn">Resources</a>
+      <div class="navdropdown-content">
+        <a href="resources.html">All Resources</a>
+        <a href="highlights.html">Highlighted Resources</a>
+      </div>
+    </div>
+
+    <a href="calendar.html">Calendar</a>
+    <a href="qa.html">Q&A</a>
+    <a href="about.html">About</a>
+    <a href="reference.html">Reference</a>
+  </div>
+
+        <div class="right">
+            <button id="searchBtn"><img src="searchtype2.jpeg" alt="Search Button" width="30" height="30"></button>
+            <form id="searchForm">
+            <input type="text" class="search" id="searchInput" placeholder="Search...">
+            </form>
+            <div id="searchMessage" class="search-message"></div>
+        </div>
+    </nav>
+
+    <button onclick="topFunction()" id="myBtn" title="Go to top">Back to top</button>
+    <script>
+        const btn = document.getElementById("searchBtn");
+        const input = document.getElementById("searchInput");
+
+        // Toggle slide-out input
+        btn.addEventListener("click", () => {
+            input.classList.toggle("active");
+            btn.classList.toggle("active");
+
+            if (input.classList.contains("active")) {
+                input.focus();
+            }
+        });
+        // Close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (!btn.contains(e.target) && !input.contains(e.target)) {
+                input.classList.remove("active");
+                btn.classList.remove("active");
+            }
+        });
+
+
+    </script>
+
+
+<!--  video in background -->
+
+  <section id="titleSpot"> 
+      <div id="title">
+         <h1 id="main-title">Our Community</h1>
+          <h3 id="sub-title">Monroe Township</h3>
+
+      <div id="title" style="animation-delay: 1.8s;">
+      <button onclick="scrollNextScreen()" id="mission-button">Scroll Down to Learn More</button>
+      </div>
+
+       </div> 
+  </section> 
+
+  <video id="spacer" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="ourcomvid1.mp4" type="video/mp4">
+    Your browser does not support the background video.
+  </video>
+
+  <section id="spacer2"></section>
+  <!-- Scroll Down Button-->
+
+  <!-- Blue section -->
+
+  <section id="deck-container">
+    <h1 class = "reveal-top" id = "blueSectionPull" style="font-size: 45px; text-shadow: 2px 2px 4px rgba(0, 0, 0); ">Overview</h1>
+    <div class="reveal-right">
+      <h2 style="text-shadow: 1px 1px 4px rgba(0, 0, 0); font-size: 30px;">Welcome to "Our Community". This is a place built to help you discover the people and 
+        programs that support Monroe Township. It is your one-stop guide to the many organizations,
+        services and programs that strengthen our community. Be ready to browse resources, 
+        explore highlights, and help our community grow! Explore, learn and get connected! Scroll Down to see more.
+      </h2>
+    </div>
+      <img src="deckcollage1.png" alt="community image" class="reveal-left" width="40%" height="auto">
+  </section>
+
+    <section id="deck-containermid">
+      <div class="midDeck">
+      <div class="reveal-top" id="bigSearch">
+        <div style="position: relative;">
+          <div id="deckSearchMessage" class="search-message deck-message-top"></div>
+          <form id="SearchFormDeck">
+            <input type="text" class="search" id="deckSearch" placeholder="What are you searching for?">
+          </form>
+        </div>
+      </div>
+      <div class="optionBtns">
+        <div class="reveal-right" style="display: flex">
+        <div class="eachBtn">
+          <a href="qa.html#submitResource"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-pen-line-icon lucide-clipboard-pen-line"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5"/><path d="M16 4h2a2 2 0 0 1 1.73 1"/><path d="M8 18h1"/><path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></button></a>
+          <p>Submit a Resource</p>
+        </div>  
+        <div class="eachBtn">
+          <a href="calendar.html"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></button></a>
+          <p>View Calendar</p>
+        </div>  
+        <div class="eachBtn">
+          <a href="about.html#what"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-earth-icon lucide-earth"><path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"/><path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"/><path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"/><circle cx="12" cy="12" r="10"/></svg></button></a>
+          <p>Learn About Our Mission</p>
+        </div> 
+        </div>
+        <div class="reveal-left" style="display: flex;">
+        <div class="eachBtn">
+          <a href="highlights.html"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-highlighter-icon lucide-highlighter"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></button></a>
+          <p>See Our Highlights</p>
+        </div>
+        <div class="eachBtn">
+          <a href="index.html#deck-container2"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></button></a>
+          <p>Subscribe to Newsletter</p>
+        </div>
+        <div class="eachBtn">
+          <a href="resources.html"><button class="options" id="submit"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scroll-text-icon lucide-scroll-text"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></button></a>
+          <p>Look at the Resources</p>
+        </div>
+        </div>
+    </div>
+    </div>
+    </section>
+
+<section id="deck-container2">
+<div class="box"  style="animation-delay: 2s;">
+<form id="newsletter-form">
+  <div class="container">
+    <h2 style="text-align: center;">Subscribe to our Newsletter</h2>
+    <p style="text-align: center;">Sign up to recieve updates on news and events in Monroe Township. </p>
+  </div>
+
+  <div class="container" style="background-color:white">
+    <input type="text" placeholder="Name" name="name" required>
+    <input type="email" placeholder="Email address" name="mail" required>
+    <label>
+      <input type="checkbox" checked="checked" name="subscribe"> Daily Newsletter
+    </label>
+  </div>
+
+  <div class="container">
+    <input type="submit" value="Subscribe">
+  </div>
+  </form>
+      </div>
+  </section>
+
+
+  <script>
+    const newsletterForm = document.getElementById('newsletter-form');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thanks for subscribing!');
+        this.reset();
+      });
+    }
+  </script>
+
+  <!-- FOOTER SECTION -->
+  <div class="footer">    
+
+  <div class="footer-container">
+        <img src="tabImage.png"  style="width:20wh;height: 20vh; padding: 20px;">
+
+    <div>
+    </div>
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>✉︎ Email: ourCommunity@gmail.com</p>
+            <p>☎ Phone: 123-456-7890</p>
+          <p> ⚲ Location: 123 OurCommunity Street</p>        </div>
+        <div class="footer-column">
+            <h3>Copyright</h3>
+            <ul>
+                <li>© 2026 Our Community. All rights reserved.</li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+              <p><a href="calendar.html">Calendar</a></p>
+              <p><a href="resources.html">Resources</a></p>
+              <p><a href="about.html">About</a></p>
+        </div>
+    </div>
+  </div>
+
+
+  <script>
+    const items = document.querySelectorAll(".reveal-right, .reveal-left, .reveal-top, .box");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target); // animate once
+      }
+    });
+  },
+  {
+    threshold: 0.2,          // 20% visible triggers
+    rootMargin: "0px 0px -10% 0px" // trigger a bit before center
+  }
+);
+
+items.forEach((el) => observer.observe(el));
+
+/*
+function scrollPage(amount) {
+  window.scrollBy({ 
+    top: amount, // Amount in pixels to scroll vertically
+    left: 0, 
+    behavior: 'smooth' // Makes the scroll transition smooth
+  });
+}
+
+*/
+
+function scrollNextScreen() {
+  const offset = 60; // adjust  number 
+  window.scrollBy({
+    top: window.innerHeight - offset,
+    behavior: "smooth"
+  });
+}
+
+//sticky navbar and back to top button
+        // Get the button:
+let mybutton = document.getElementById("myBtn");
+
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction(){
+  const offsetTop = 20;
+  // Navbar shrink on scroll
+  if(window.scrollY > offsetTop){
+    document.querySelector(".navbar").style.padding = "0px 20px";
+  } else {
+    document.querySelector(".navbar").style.padding = "12px 20px";
+  }
+  
+  // Back to top button visibility
+  if (window.scrollY > window.innerHeight * 0.4) {
+    mybutton.classList.add("show");
+  } else {
+    mybutton.classList.remove("show");
+  }
+}
+
+// When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+  </script>
+
+
+
+
+</body>
+</html>
